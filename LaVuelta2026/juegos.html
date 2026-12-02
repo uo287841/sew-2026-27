@@ -17,11 +17,15 @@
 
     <!--Favicon del proyecto-->
     <link rel="icon" type="image/x-icon" href="multimedia/img/favicon.ico" />
+    <script src="js/menu.js" defer="defer"></script>
+    <script src="js/formulario.js" defer="defer"></script>
+    <script src="js/buscador.js" defer="defer"></script>
 </head>
 
 <body>
     <header>
         <h1><a href="index.html">LaVuelta2026</a></h1>
+        <button type="button" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
         <nav>
             <a href="index.html" title="Página principal del proyecto LaVuelta2026">Inicio</a>
             <a href="ciclista.html" title="Datos, equipos y resultados del ciclista Julien Bernard">Ciclista</a>
@@ -33,6 +37,10 @@
             <a href="ayuda.html" title="Ayuda sobre el contenido y el uso del sitio web">Ayuda</a>
         </nav>
     </header>
+    <search aria-label="Buscador">
+        <label for="busqueda"><img src="multimedia/img/buscador.png" alt="icono lupa" width="32" height="32" /></label>
+        <input type="search" id="busqueda" aria-label="Buscar" placeholder="Buscar…" />
+    </search>
     <nav aria-label="migas">
         <ol>
             <li><a href="index.html">Inicio</a></li>
@@ -54,17 +62,17 @@
 
                 <p>
                     <label for="numero-etapa">1. ¿Cuál es el número de la etapa?</label>
-                    <input type="number" id="numero-etapa" min="1" max="21" step="1" />
+                    <input type="number" id="numero-etapa" name="numero-etapa" min="1" max="21" step="1" />
                 </p>
 
                 <p>
                     <label for="fecha-etapa">2. ¿Qué día se disputa la etapa?</label>
-                    <input type="date" id="fecha-etapa" min="2026-08-22" max="2026-09-13" />
+                    <input type="date" id="fecha-etapa" name="fecha-etapa" min="2026-08-22" max="2026-09-13" />
                 </p>
 
                 <p>
                     <label for="lugar-salida">3. ¿Cuál es el lugar de salida de la etapa?</label>
-                    <select id="lugar-salida" required="required">
+                    <select id="lugar-salida" name="salida" required="required">
                         <option value="" selected="selected" disabled="disabled">Seleccione una opción</option>
                     <option>Alcaraz</option>
                     <option>Alcosebre</option>
@@ -91,7 +99,7 @@
 
                 <p>
                     <label for="lugar-llegada">4. ¿Cuál es el lugar de llegada de la etapa?</label>
-                    <select id="lugar-llegada" required="required">
+                    <select id="lugar-llegada" name="llegada" required="required">
                         <option value="" selected="selected" disabled="disabled">Seleccione una opción</option>
                     <option>Alto de Aitana-Costa Blanca</option>
                     <option>Andorra La Vella</option>
@@ -119,55 +127,55 @@
 
                 <p>
                     5. ¿De qué tipo es la etapa?
-                    <input type="radio" id="tipo-llana" />
+                    <input type="radio" id="tipo-llana" name="tipo-etapa" value="llana" />
                 <label for="tipo-llana">Llana</label>
-                    <input type="radio" id="tipo-media-montana" />
+                    <input type="radio" id="tipo-media-montana" name="tipo-etapa" value="media-montana" />
                 <label for="tipo-media-montana">Media montaña</label>
-                    <input type="radio" id="tipo-montana" />
+                    <input type="radio" id="tipo-montana" name="tipo-etapa" value="montana" />
                 <label for="tipo-montana">Montaña</label>
-                    <input type="radio" id="tipo-crono-individual" />
+                    <input type="radio" id="tipo-crono-individual" name="tipo-etapa" value="contrarreloj-individual" />
                 <label for="tipo-crono-individual">Contrarreloj individual</label>
-                    <input type="radio" id="tipo-crono-equipos" />
+                    <input type="radio" id="tipo-crono-equipos" name="tipo-etapa" value="contrarreloj-equipos" />
                 <label for="tipo-crono-equipos">Contrarreloj por equipos</label>
                 </p>
 
                 <p>
                     6. ¿Qué hitos hay en la etapa?
-                    <input type="checkbox" id="hito-puerto" />
+                    <input type="checkbox" id="hito-puerto" name="hitos" value="puerto-montana" />
                 <label for="hito-puerto">Puerto de montaña</label>
-                    <input type="checkbox" id="hito-puerto-especial" />
+                    <input type="checkbox" id="hito-puerto-especial" name="hitos" value="puerto-categoria-especial" />
                 <label for="hito-puerto-especial">Puerto categoría especial</label>
-                    <input type="checkbox" id="hito-sprint-intermedio" />
+                    <input type="checkbox" id="hito-sprint-intermedio" name="hitos" value="sprint-intermedio" />
                 <label for="hito-sprint-intermedio">Sprint intermedio</label>
-                    <input type="checkbox" id="hito-sprint-bonificado" />
+                    <input type="checkbox" id="hito-sprint-bonificado" name="hitos" value="sprint-bonificado" />
                 <label for="hito-sprint-bonificado">Sprint bonificado</label>
-                    <input type="checkbox" id="hito-ninguno" />
+                    <input type="checkbox" id="hito-ninguno" name="hitos" value="sin-hitos" />
                 <label for="hito-ninguno">Sin hitos</label>
                 </p>
 
                 <p>
                     <label for="dureza-etapa">7. ¿Qué dureza le das a la etapa (de 1 a 10)?</label>
-                    <input type="range" id="dureza-etapa" min="1" max="10" step="1" value="5" />
+                    <input type="range" id="dureza-etapa" name="dureza" min="1" max="10" step="1" value="5" />
                 </p>
 
                 <p>
                     <label for="longitud-etapa">8. ¿Cuál es la longitud de la etapa (en kilómetros)?</label>
-                    <input type="number" id="longitud-etapa" min="0" max="300" step="0.1" />
+                    <input type="number" id="longitud-etapa" name="longitud" min="0" max="300" step="0.1" />
                 </p>
 
                 <p>
                     <label for="desnivel-etapa">9. ¿Cuál es el desnivel acumulado de la etapa (en metros)?</label>
-                    <input type="number" id="desnivel-etapa" min="0" max="8000" step="1" />
+                    <input type="number" id="desnivel-etapa" name="desnivel" min="0" max="8000" step="1" />
                 </p>
 
                 <p>
                     <label for="descripcion-etapa">10. Describe brevemente la etapa:</label>
-                    <textarea id="descripcion-etapa" rows="4" cols="50" maxlength="500"></textarea>
+                    <textarea id="descripcion-etapa" name="descripcion" rows="4" cols="50" maxlength="500"></textarea>
                 </p>
 
                 <p>
                     <label for="nombre-participante">Nombre del participante:</label>
-                    <input type="text" id="nombre-participante" maxlength="80" />
+                    <input type="text" id="nombre-participante" name="usuario" maxlength="80" />
                 </p>
 
                 <button type="submit">Enviar respuestas</button>
@@ -183,4 +191,5 @@
     </footer>
 </body>
 </html>
+
 

@@ -13,8 +13,8 @@
 body {
     display: grid;
     min-height: 100vh;
-    grid-template-areas: "cabecera" "migas" "contenido" "pie";
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "cabecera" "buscador" "migas" "contenido" "pie";
+    grid-template-rows: auto auto auto 1fr auto;
     margin: 0;
 }
 
@@ -26,9 +26,18 @@ header {
     align-items: center;
 }
 
-/* Especificidad: 002 */
-header + nav {
+/* Especificidad: 012 */
+body > nav[aria-label="migas"] {
     grid-area: migas;
+}
+
+/* Especificidad: 001 */
+search {
+    grid-area: buscador;
+    justify-self: end;
+    padding: 0.5em;
+    margin: 0.5em 1em;
+    border: 1px solid var(--color-principal);
 }
 
 /* Especificidad: 001 */
@@ -52,8 +61,13 @@ header nav {
     gap: 0.5em;
 }
 
-/* Especificidad: 003 */
-header + nav ol {
+/* Especificidad: 011 */
+header > button {
+    display: none;
+}
+
+/* Especificidad: 013 */
+body > nav[aria-label="migas"] ol {
     margin: 0.5em 1em;
     padding: 0;
 }
@@ -124,13 +138,33 @@ table {
         justify-content: space-around;
     }
 
+    /* Especificidad: 011 */
+    header > button {
+        /* ADVERTENCIA: redefinición de display; se muestra el botón en tablet */
+        display: block;
+        margin-bottom: 0.5em;
+    }
+
+    /* Especificidad: 002 */
+    header nav {
+        /* ADVERTENCIA: redefinición de display flex; se oculta el menú cerrado en tablet */
+        display: none;
+    }
+
+    /* Especificidad: 011 */
+    nav.abierto {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5em;
+    }
+
     /* Especificidad: 003 */
     section:has(> article + article) {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    /* Especificidad: 003 */
-    body > header + nav {
+    /* Especificidad: 012 */
+    body > nav[aria-label="migas"] {
         display: none;
     }
 }
@@ -139,6 +173,15 @@ table {
     /* Especificidad: 002 */
     header nav {
         flex-direction: column;
+        /* ADVERTENCIA: redefinición para mantener cerrado el menú también en móvil */
+        display: none;
+    }
+
+    /* Especificidad: 011 */
+    header > button {
+        /* ADVERTENCIA: redefinición de display none; botón visible en móvil */
+        display: block;
+        margin-bottom: 0.5em;
     }
 
     /* Especificidad: 003 */

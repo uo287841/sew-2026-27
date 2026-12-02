@@ -112,20 +112,25 @@ header nav a[aria-current="page"] {
     font-weight: bold;
 }
 
-/* Especificidad: 003 */
-header + nav ol {
+/* Especificidad: 013 */
+body > nav[aria-label="migas"] ol {
     font-size: 0.85em;
     list-style: none;
 }
 
-/* Especificidad: 003 */
-header + nav li {
+/* Especificidad: 013 */
+body > nav[aria-label="migas"] li {
     display: inline;
 }
 
-/* Especificidad: 013 */
-header + nav li:last-child {
+/* Especificidad: 023 */
+body > nav[aria-label="migas"] li:last-child {
     font-weight: bold;
+}
+
+/* Especificidad: 011 */
+input[type="search"] {
+    border: none;
 }
 
 /* Especificidad: 003 */
