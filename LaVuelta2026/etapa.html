@@ -17,6 +17,10 @@
 
     <!--Favicon del proyecto-->
     <link rel="icon" type="image/x-icon" href="multimedia/img/favicon.ico" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/etapa.js" defer="defer"></script>
     <script src="js/menu.js" defer="defer"></script>
     <script src="js/buscador.js" defer="defer"></script>
 </head>
@@ -51,7 +55,8 @@
 
     <main>
         <h2>Etapa</h2>
-
+        <p><label for="archivoXML">Selecciona el archivo xml de la etapa</label></p>
+        <input type="file" id="archivoXML" accept=".xml" />
     </main>
 
     <footer>
