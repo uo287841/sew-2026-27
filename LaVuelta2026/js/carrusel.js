@@ -1,13 +1,13 @@
 class Carrusel {
     constructor() {
-        this.busqueda = "Vuelta a España 2026";
+        this.busqueda = "LaVuelta2026";
         this.actual = 0;
         this.maximo = 4;
         this.fotografias = [];
     }
 
     getFotografias() {
-        const apiKey = "REEMPLAZAR_POR_API_KEY_DE_FLICKR";
+        const apiKey = "f80e84d3342cfe02b373b4e3d39d9bdc";
         if (apiKey.startsWith("REEMPLAZAR_")) {
             console.info("Añade una API key de Flickr en js/carrusel.js para cargar las fotografías.");
             return;
@@ -16,6 +16,7 @@ class Carrusel {
         $.ajax({
             url: "https://api.flickr.com/services/rest/",
             dataType: "jsonp",
+            jsonp: "jsoncallback",
             data: {
                 method: "flickr.photos.search",
                 api_key: apiKey,
@@ -63,3 +64,5 @@ class Carrusel {
 
 const carrusel = new Carrusel();
 carrusel.getFotografias();
+
+

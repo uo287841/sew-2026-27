@@ -32,11 +32,7 @@ class Ciudad {
     }
 
     getMeteorologia() {
-        const apiKey = "REEMPLAZAR_POR_API_KEY_DE_OPENWEATHERMAP";
-        if (apiKey.startsWith("REEMPLAZAR_")) {
-            console.info("Añade una API key de OpenWeatherMap en js/ciudad.js para cargar la meteorología.");
-            return;
-        }
+        const apiKey = "5e76f3a30154f629f0b868c83aabfc78";
 
         $.ajax({
             url: "https://api.openweathermap.org/data/2.5/weather",
@@ -59,9 +55,7 @@ class Ciudad {
         const valor = (selector, atributo = "value") => $(this.xml).find(selector).first().attr(atributo);
         const salidaSol = valor("sun", "rise");
         const puestaSol = valor("sun", "set");
-        const hora = (unix) => new Date(Number(unix) * 1000).toLocaleTimeString("es-ES", {
-            hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid"
-        });
+        const hora = (fechaHora) => fechaHora ? fechaHora.split("T")[1].slice(0, 5) : "No disponible";
         const icono = valor("weather", "icon");
 
         const seccion = $("<section>");

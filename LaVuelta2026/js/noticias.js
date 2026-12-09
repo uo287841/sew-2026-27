@@ -2,7 +2,7 @@ class Noticias {
     constructor() {
         this.busqueda = '"Vuelta a España 2026" Lidl-Trek';
         this.url = "https://api.thenewsapi.com/v1/news/all";
-        this.apiKey = "REEMPLAZAR_POR_API_TOKEN_DE_THENEWSAPI";
+        this.apiKey = "1fC3Pnsrr4pxPMXEWALR8zbuWAwJoHEx1Kx2uGNA";
     }
 
     buscar() {
@@ -48,3 +48,4 @@ class Noticias {
 
 const noticias = new Noticias();
 noticias.buscar();
+
