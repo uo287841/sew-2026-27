@@ -13,7 +13,7 @@
 body {
     display: grid;
     min-height: 100vh;
-    grid-template-areas: "cabecera" "buscador" "migas" "contenido" "pie";
+    grid-template-areas: "cabecera" "herramientas" "migas" "contenido" "pie";
     grid-template-rows: auto auto auto 1fr auto;
     margin: 0;
 }
@@ -33,11 +33,18 @@ body > nav[aria-label="migas"] {
 
 /* Especificidad: 001 */
 search {
-    grid-area: buscador;
+    border: 1px solid var(--color-principal);
+}
+
+/* Especificidad: 002 */
+div:has(search) {
+    grid-area: herramientas;
+    display: flex;
     justify-self: end;
+    align-items: center;
+    gap: 0.5em;
     padding: 0.5em;
     margin: 0.5em 1em;
-    border: 1px solid var(--color-principal);
 }
 
 /* Especificidad: 001 */
@@ -159,7 +166,8 @@ table {
 
 @media (max-width: 1024px) {
     /* Especificidad: 001 */
-    header {
+    header,
+    div:has(search) {
         flex-direction: column;
     }
 
@@ -206,6 +214,11 @@ table {
 }
 
 @media (max-width: 768px) {
+    /* Especificidad: 002 */
+    div:has(search) {
+        flex-direction: column;
+    }
+
     /* Especificidad: 002 */
     header nav {
         flex-direction: column;

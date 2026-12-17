@@ -178,9 +178,11 @@ class CargadorKML {
         const seccion = document.createElement("section");
         const titulo = document.createElement("h3");
         titulo.textContent = "Mapa dinámico";
+        titulo.id = "titulo-mapa-etapa";
         const mapa = document.createElement("div");
         mapa.id = "mapa-etapa";
-        mapa.setAttribute("aria-label", "Mapa con el recorrido de la etapa 16");
+        mapa.setAttribute("role", "region");
+        mapa.setAttribute("aria-labelledby", titulo.id);
         seccion.append(titulo, mapa);
         document.querySelector("main").appendChild(seccion);
 
